@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Marketing Principles Course Review, Chapters 1–18 | Principles of Marketing</title>
+<title>The Marketing Launch Lab: Chapters 1–18 Review | Principles of Marketing</title>
 <style>
 /* Colors chosen for WCAG 2.1 AA contrast: text colors are 4.5:1 or better on their backgrounds */
 :root{--navy:#1F3864;--navy2:#2E4A7A;--orange:#A34407;--orangeLt:#F4A261;--lor:#FDEBDD;--lt:#F3F5F9;--txt:#222A35;--mute:#5B6577;--ok:#1B6B3F;--bad:#A3221B;--line:#C3CAD5;--focus:#0B5FCC}
@@ -73,7 +73,12 @@ table.res th{background:var(--navy);color:#fff}
 #watermark{display:none}
 .inst{border:2px dashed var(--orange)}
 .formula td,.formula th{font-size:15px}
-#activityView .qq legend,#activityView .opt span{-webkit-user-select:none;user-select:none}
+#activityView .note,#activityView .bank{-webkit-user-select:none;user-select:none}
+.bank{background:#fff;border:2px solid var(--navy);border-radius:8px;padding:10px 14px;margin:0 0 12px}
+.bank b{color:var(--navy)}
+.bank ul{list-style:none;margin:6px 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.bank li{background:#EEF2FA;border:1px solid #9AA8C2;border-radius:14px;padding:2px 10px;font-size:15px;color:var(--txt)}
+.srow .q.note{background:#FFF8E6;border-left:4px solid #A34407;padding:8px 10px;border-radius:4px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media print{
   header.top,.namebar,#startView,#activityView,.noprint,#instView,.skip{display:none!important}
@@ -92,9 +97,9 @@ table.res th{background:var(--navy);color:#fff}
 <body>
 <a class="skip" href="#main">Skip to the activity</a>
 <header class="top"><div class="wrap">
-  <div class="eyebrow">PRINCIPLES OF MARKETING &nbsp;|&nbsp; CHAPTERS 1–18</div>
-  <h1>Marketing Principles Course Review</h1>
-  <p>Modern Marketing Principles &middot; 36 questions &middot; 36 points</p>
+  <div class="eyebrow">PRINCIPLES OF MARKETING &nbsp;|&nbsp; CHAPTERS 1–18 REVIEW</div>
+  <h1>The Marketing Launch Lab</h1>
+  <p>Take a product from research to sales &middot; 36 points</p>
 </div></header>
 <div class="namebar hidden" id="nameBar" role="status"></div>
 <div id="watermark" aria-hidden="true"></div>
@@ -103,14 +108,15 @@ table.res th{background:var(--navy);color:#fff}
 <!-- START -->
 <section id="startView" aria-labelledby="startH">
   <div class="card">
-    <h2 id="startH">Before you begin</h2>
-    <p class="sub">This review covers all 18 chapters of Modern Marketing Principles: two questions per chapter. Every question gives you the situation you need, so you'll answer by applying what you learned, not by remembering details.</p>
+    <h2 id="startH">Welcome to your new marketing job</h2>
+    <p class="sub">You've just been hired as the marketing coordinator for a small company launching a new product. Across six scenarios, you'll use what you learned in all 18 chapters to take the product from research to sales.</p>
     <ul>
-      <li>Six parts, 36 questions, 36 points. Each part covers three chapters. Every question is multiple choice. No essays.</li>
-      <li>Submit one part at a time. After you submit a part, you'll see your score, which answers are correct, and the right answer for anything you missed. Then the next part unlocks.</li>
-      <li>You get <b>one attempt</b> at each part. You can't change a part after you submit it.</li>
-      <li>Your questions and answer order are generated from your name, so your review is different from your classmates'.</li>
-      <li>After Part 6, click <b>Finish and create my PDF</b>, save the PDF, and upload it to the Course Review D2L assignment folder.</li>
+      <li>Six scenarios, 36 activities, 36 points. Each scenario gives you a list of key terms. For every activity, read the situation and choose the key term that matches. No essays.</li>
+      <li>Everything you need is on the screen, so you'll answer by applying what you learned, not by remembering lecture details.</li>
+      <li>Submit one scenario at a time. After you submit, you'll see your score, which answers are correct, and the right answer for anything you missed. Then the next scenario unlocks.</li>
+      <li>You get <b>one attempt</b> at each scenario. You can't change a scenario after you submit it.</li>
+      <li>Your company, tasks, and numbers are generated from your name, so your lab is different from your classmates'.</li>
+      <li>After Scenario 6, click <b>Finish and create my PDF</b>, save the PDF, and upload it to the Course Review D2L assignment folder.</li>
     </ul>
     <label class="f" for="fname">First and last name (exactly as it appears in D2L)</label>
     <input type="text" id="fname" autocomplete="name" aria-describedby="startErr">
@@ -148,9 +154,9 @@ table.res th{background:var(--navy);color:#fff}
 <!-- ACTIVITY -->
 <section id="activityView" class="hidden">
   <div id="parts"></div>
-  <div class="card or" id="nextNote"><p class="waiting" style="margin:0" id="nextText">Submit Part 1 to unlock Part 2.</p></div>
+  <div class="card or" id="nextNote"><p class="waiting" style="margin:0" id="nextText">Submit Scenario 1 to unlock Scenario 2.</p></div>
   <div class="card or hidden" id="finalCard">
-    <p style="margin-top:0"><b>All six parts are done.</b> Click below to see your final score and create your PDF.</p>
+    <p style="margin-top:0"><b>Launch complete!</b> Click below to see your final score and create your PDF.</p>
     <button class="btn" id="finishBtn" type="button">Finish and create my PDF</button>
   </div>
 </section>
@@ -166,10 +172,10 @@ table.res th{background:var(--navy);color:#fff}
 const STUDENT_CODE = "REVIEW18";      // access code you give students
 const INSTRUCTOR_CODE = "INSTRUCTOR"; // universal bypass
 // ============================================================
-const KEY = "mmp_course_review_v1";
+const KEY = "mmp_launch_lab_v1";
 const PKEY = KEY + "_progress";
-const SALT = "MSTATE-MMP-REVIEW";
-const NPARTS = 6, PERCH = 2, TOTAL = 36;
+const SALT = "MSTATE-MMP-LAUNCHLAB";
+const NPARTS = 6, TOTAL = 36;
 let previewMode = false;
 
 const $ = id => document.getElementById(id);
@@ -180,159 +186,242 @@ function pstore(get,val){try{ if(get) return JSON.parse(localStorage.getItem(PKE
 function hash(str){let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return h>>>0;}
 function rng(seed){let a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};}
 function shuffle(arr,r){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const pick = (arr,r) => arr[Math.floor(r()*arr.length)];
+const take = (arr,k,r) => shuffle(arr,r).slice(0,k);
+const money = n => "$" + n.toLocaleString("en-US",{minimumFractionDigits: n%1?2:0, maximumFractionDigits:2});
 function vcode(name,score,time){return hash(SALT+"|"+norm(name)+"|"+score+"|"+time).toString(36).toUpperCase().padStart(7,"0").slice(-7);}
 
-// ======= CONTENT: 18 chapters x 3 questions; each student gets 2 per chapter =======
-// [question, correct answer, [three wrong answers], explanation]
-const CH = [
- {n:1, t:"Introduction to Marketing", q:[
-  ["Which list shows the 4 Ps of the marketing mix?","Product, Price, Place, Promotion",["Product, Profit, People, Promotion","Price, Packaging, Place, Publicity","Planning, Pricing, Placement, Persuasion"],"The marketing mix is the four tools a marketer controls: product, price, place (distribution), and promotion."],
-  ["Being hungry is a ___. Wanting a burrito from your favorite restaurant is a ___.","need; want",["want; need","need; demand","want; exchange"],"A need is a basic requirement. A want is the specific way a person chooses to satisfy that need."],
-  ["Which is the best example of a marketing exchange?","A customer pays $6 for a smoothie she wants, and the shop earns money",["A company prints 10,000 flyers","A shopper looks at a product online but leaves","A business sets a goal to grow next year"],"An exchange happens when both sides give something and get something of value in return."]]},
- {n:2, t:"Marketing Research", q:[
-  ["A coffee shop surveys 200 of its own customers about new flavors. What kind of research is this?","Primary research",["Secondary research","Syndicated research","Competitive research"],"Primary research is new data you collect yourself for your specific question."],
-  ["A company holds a focus group where eight customers talk openly about why they like a product. What kind of research is this?","Qualitative research",["Quantitative research","Secondary research","Experimental research"],"Qualitative research explores opinions and reasons in depth, usually with small groups and open-ended conversation."],
-  ["A sauce company asks shoppers what they want, and everyone says “a smooth, thin sauce.” But when researchers test dozens of recipes, about one-third of people strongly prefer extra-chunky sauce. What's the lesson?","There's no single perfect product, only different “perfect” products for different groups of people",["Always make the product most people say they want","Taste tests are less reliable than surveys","Chunky sauce is the best sauce for everyone"],"Testing revealed groups with different tastes that customers couldn't put into words. Serving each group is the heart of segmentation."]]},
- {n:3, t:"Segmentation and Target Marketing", q:[
-  ["Dividing a market by age, income, gender, and education is which type of segmentation?","Demographic",["Psychographic","Geographic","Behavioral"],"Demographic segmentation uses measurable population traits like age, income, and gender."],
-  ["Dividing a market by lifestyle, values, interests, and personality is which type of segmentation?","Psychographic",["Demographic","Geographic","Behavioral"],"Psychographic segmentation groups people by how they live and what they value."],
-  ["A detailed, fictional profile of an ideal customer, with a name, goals, frustrations, and habits, is called a:","Buyer persona",["Target market","Positioning statement","Market segment"],"A persona turns data about a target market into a realistic person marketers can design for."]]},
- {n:4, t:"Positioning", q:[
-  ["Positioning is best described as:","The place a brand holds in customers' minds compared with competitors",["The physical shelf location of a product in a store","The price of a product compared with its cost","The number of stores that carry a product"],"Positioning is about perception: how customers see your brand relative to the alternatives."],
-  ["A chart that plots competing brands on two attributes customers care about, such as price and quality, is a:","Perceptual (positioning) map",["Product life cycle","SWOT analysis","Sales pipeline"],"A perceptual map shows where brands sit in customers' minds and where open space might exist."],
-  ["A strong positioning statement names the target audience, the product, and:","Its main benefit or point of difference",["The CEO's name","The full production cost","Every competitor in the market"],"A positioning statement says who it's for, what it is, and why it's the better choice."]]},
- {n:5, t:"The Buyer Behavior Process", q:[
-  ["In the buyer behavior process, what step comes right after need recognition?","Information search",["Purchase","Post-purchase behavior","Evaluation of alternatives"],"The steps are need recognition, information search, evaluation of alternatives, purchase, and post-purchase behavior."],
-  ["After buying an expensive TV, Maya keeps wondering if she should have bought the other brand. This is:","Post-purchase (cognitive) dissonance",["Need recognition","Brand loyalty","Information search"],"Doubt after a big purchase is cognitive dissonance, part of post-purchase behavior."],
-  ["Jordan buys the same sneaker brand as everyone in his friend group. Which type of influence is this?","Social influence",["Situational influence","Psychological influence","Economic influence"],"Friends, family, and other reference groups are social influences on buying decisions."]]},
- {n:6, t:"Introduction to Product Management", q:[
-  ["Sales growth has slowed, many competitors are in the market, and brands compete on price. Which product life cycle stage is this?","Maturity",["Introduction","Growth","Decline"],"In maturity, sales level off and competition is heavy, so price and differentiation matter most."],
-  ["Free installation, a warranty, and 24/7 customer support are part of which product level?","Augmented product",["Core benefit","Actual product","Product line"],"The augmented product is the extra services and benefits added around the actual product."],
-  ["All of the products a company sells, across every product line, make up its:","Product mix",["Product line","Product life cycle","Core benefit"],"A product line is a group of related products. The product mix is everything the company sells."]]},
- {n:7, t:"Services Marketing", q:[
-  ["An empty seat on tonight's flight can never be sold after the plane takes off. Which service characteristic is this?","Perishability",["Intangibility","Variability","Inseparability"],"Services can't be stored for later, so unused capacity is lost forever."],
-  ["A plumber shows up two hours late for an appointment. What kind of service error is this?","A task error",["A treatment error","A tangibles error","A customer error"],"Task errors are mistakes in doing the job itself, like being late or doing it wrong. Treatment errors are about how the customer is treated, like rudeness."],
-  ["Your haircut is great with one stylist and disappointing with another at the same salon. Which service characteristic does this show?","Variability",["Perishability","Intangibility","Ownership"],"Because people deliver services, quality can vary from one provider or visit to the next."]]},
- {n:8, t:"Brands and Brand Management", q:[
-  ["The extra value a well-known brand name adds to a product, beyond what the product does, is called:","Brand equity",["Brand extension","Market share","Product mix"],"Brand equity is why people will pay more for a trusted name than for an identical unknown product."],
-  ["A brand's name, logo, colors, and slogan are all part of its:","Brand identity",["Distribution strategy","Pricing strategy","Product life cycle"],"Brand identity elements are the visible signals that help customers recognize the brand."],
-  ["A famous candy brand uses its name to launch a new ice cream. This is a:","Brand extension",["Private label","Brand repositioning","Co-op advertisement"],"A brand extension uses an existing brand name to enter a new product category."]]},
- {n:9, t:"Retail", q:[
-  ["A shopper can buy online, pick up in the store, and return the item anywhere. This is:","Omnichannel retailing",["Single-channel retailing","Wholesaling","Direct mail"],"Omnichannel retailing connects online and in-store shopping into one seamless experience."],
-  ["Products a retailer sells under its own brand name, instead of a manufacturer's brand, are called:","Private label (store) brands",["National brands","Generic categories","Licensed brands"],"Private labels let retailers offer lower prices and higher margins on their own brands."],
-  ["A store uses soft lighting, music, and a pleasant scent to make shoppers stay longer. This is called:","Store atmospherics",["Planogramming","Price lining","Merchandise assortment"],"Atmospherics are the sensory parts of the store environment that influence how people shop."]]},
- {n:10, t:"Pricing Products and Services", q:[
-  ["A product costs $40 and sells for $50. What is the markup on cost?","25%",["20%","10%","80%"],"Markup on cost = ($50 − $40) ÷ $40 = 25%. The margin on price would be $10 ÷ $50 = 20%."],
-  ["A streaming service launches at a low monthly price to sign up subscribers quickly, then raises the price once it has millions of members. This is:","Penetration pricing",["Price skimming","Prestige pricing","Bundle pricing"],"Penetration pricing starts low to win market share fast. Skimming starts high and lowers the price over time."],
-  ["Egg prices nearly double, but most families keep buying about the same number of eggs. Demand for eggs is:","Inelastic",["Elastic","Perfectly elastic","Seasonal"],"Inelastic demand barely changes when price changes, usually because the product is a necessity with few substitutes."]]},
- {n:11, t:"Promotions Overview and Focus on Advertising", q:[
-  ["In the AIDA model, what does the D stand for?","Desire",["Demand","Design","Distribution"],"AIDA stands for Attention, Interest, Desire, and Action."],
-  ["Which of these is one of the principles in the SUCCESs model of memorable ads?","Unexpected",["Loud","Repetitive","Discounted"],"SUCCESs stands for Simple, Unexpected, Concrete, Credible, Emotional, and Stories."],
-  ["A coupon for $2 off this week only belongs to which promotion tool?","Sales promotion",["Public relations","Advertising","Personal selling"],"Sales promotions are short-term incentives, like coupons and discounts, that encourage buying now."]]},
- {n:12, t:"Digital Marketing and SEO", q:[
-  ["Improving a website so it ranks higher in unpaid search results is called:","Search engine optimization (SEO)",["Pay-per-click advertising","Display advertising","Remarketing"],"SEO earns organic (unpaid) rankings through useful content, keywords, and links."],
-  ["A business pays Google only when someone clicks its search ad. This is:","Pay-per-click (PPC) advertising",["Search engine optimization","Public relations","Affiliate marketing"],"With PPC, the advertiser pays per click rather than for the ad simply being shown."],
-  ["Showing ads to people who visited your website but didn't buy is called:","Remarketing (retargeting)",["Prospecting","Organic search","Content marketing"],"Remarketing reminds interested visitors about your product as they browse other sites."]]},
- {n:13, t:"Social Media Marketing", q:[
-  ["Monitoring what people say about your brand online, and acting on it, is called:","Social listening",["Social selling","Influencer marketing","Search engine optimization"],"Social listening tracks brand mentions and conversations so a brand can respond, fix problems, and spot opportunities."],
-  ["During a big live TV event, the stadium lights suddenly go out. Within minutes, a cookie brand posts “You can still dunk in the dark,” and it goes viral. This is an example of:","Real-time marketing",["Influencer marketing","Paid search advertising","Direct mail"],"Oreo reacted to a live moment within minutes, which is the heart of real-time marketing."],
-  ["A regular customer posts a video of himself skateboarding to work while sipping a brand's juice, and it gets millions of views. The brand didn't make or pay for it. This kind of content is called:","User-generated content",["Paid advertising","Sponsored influencer content","A press release"],"Content created by customers, not the brand, is user-generated content. Smart brands join in and thank the creator instead of ignoring it."]]},
- {n:14, t:"Distributing Products", q:[
-  ["A farmer sells vegetables straight to shoppers at a farmers market. What type of channel is this?","A direct channel",["An indirect channel","A wholesale channel","A reverse channel"],"In a direct channel, the producer sells to the final customer with no intermediaries."],
-  ["A luxury watch brand lets only one store per city sell its watches. This is:","Exclusive distribution",["Intensive distribution","Selective distribution","Mass distribution"],"Exclusive distribution uses very few outlets to protect a premium image."],
-  ["Which intermediary buys large quantities from manufacturers and resells them to retailers?","A wholesaler",["A consumer","A franchisee","An advertising agency"],"Wholesalers break bulk and supply retailers, so manufacturers don't have to sell to every store themselves."]]},
- {n:15, t:"The Marketing Environment", q:[
-  ["Rising interest rates make car loans more expensive. Which PESTLE factor is this?","Economic",["Political","Social","Technological"],"Interest rates, inflation, and income levels are economic factors."],
-  ["In a SWOT analysis, a competitor opening a store across the street is a:","Threat",["Strength","Weakness","Opportunity"],"Threats are external forces that could hurt the business. Strengths and weaknesses are internal."],
-  ["A homework-help website loses many customers after free AI chatbots start answering homework questions. Which PESTLE factor caused this?","Technological",["Legal","Environmental","Political"],"A new technology changed customer behavior and hurt an existing business model."]]},
- {n:16, t:"The Marketing Plan and Analytics Process", q:[
-  ["A new streaming app celebrates millions of downloads in its first week, but very few people keep using it or pay for it. Those download numbers are:","Vanity metrics",["Leading indicators","Outcome metrics","Predictive metrics"],"Vanity metrics make you feel successful but don't measure real business results."],
-  ["Two coffee shops have the exact same sales data. One just reports the totals. The other digs in, finds that cold drinks sell best on rainy days, and changes its specials. The second shop is using:","Analytics: turning metrics into decisions",["More metrics than the first shop","Vanity metrics","Secondary research"],"Metrics are the numbers. Analytics is what you do with them. Same data, smarter use."],
-  ["A bakery posting 30 times on Instagram in a month is an example of what kind of metric?","A busy (efficiency) metric that counts effort",["A better (effectiveness) metric that shows impact","A predictive metric","An outcome metric"],"Posting counts measure effort. The better metric is how many orders those posts brought in."]]},
- {n:17, t:"International Marketing", q:[
-  ["Which way of entering a foreign market involves the least risk and investment?","Exporting",["A joint venture","Building your own factory in that country","Buying a company in that country"],"Exporting sells products made at home, so it requires the smallest commitment."],
-  ["A restaurant chain changes its menu in each country to fit local tastes. This strategy is:","Adaptation (localization)",["Standardization","Exporting","Licensing"],"Adaptation changes the marketing mix for each market. Standardization keeps it the same everywhere."],
-  ["Two companies from different countries share ownership of a new business. This is a:","Joint venture",["Licensing agreement","Exporting arrangement","Wholly owned subsidiary"],"In a joint venture, partners share the investment, control, and risk of the new business."]]},
- {n:18, t:"The Sales-Marketing Relationship", q:[
-  ["On a TV pitch show, an inventor runs his sponge under warm and cold water to show how it changes texture, and the investors are sold. Which step of the sales process is he doing?","Proposal presentation",["Establishing rapport","Qualifying interest","Closing"],"A great demo lets customers see the value for themselves, which is the heart of the proposal presentation."],
-  ["When a lead's score reaches a set number, it moves from the marketing automation platform (MAP) to the:","Customer relationship management (CRM) system",["Social media calendar","Pricing sheet","Product life cycle"],"The MAP scores leads for marketing. The CRM is where sales manages each relationship."],
-  ["A company replaces most of its customer service team with an AI chatbot. A year later, customers complain the help feels cold and unhelpful, so the company hires people again. What's the lesson?","AI handles routine work, but people still bring empathy and trust",["AI can fully replace every customer service worker","Customers prefer chatbots to people","Companies should never use AI"],"AI is great for quick, routine questions. Complicated or emotional problems still need a person."]]}
-];
-const PART_NAMES = {1:"Part 1: Chapters 1–3",2:"Part 2: Chapters 4–6",3:"Part 3: Chapters 7–9",4:"Part 4: Chapters 10–12",5:"Part 5: Chapters 13–15",6:"Part 6: Chapters 16–18"};
-const QPER = 6;
+// ======= COMPANIES (made up) =======
+const COS = [
+ {name:"Northwoods Candle Co.", what:"hand-poured soy candles", P:"candles", p:"candle", cat:"candle",
+  trig:"notices her apartment still smells like last night's fish dinner", ext:"line of room sprays", nv:"a new pine-and-cedar scent",
+  aud:"busy adults who want a calm, cozy home", ben:"fills a room with natural scent", proof:"every candle is hand-poured from clean-burning soy",
+  rivals:["Budget Glow","Luxe Lumière","Mall Scent Shop"], rival:"Budget Glow", costR:[7,11], priceR:[18,26]},
+ {name:"Trailhead Pet Treats", what:"all-natural dog treats", P:"bags of treats", p:"bag of treats", cat:"dog treat",
+  trig:"realizes the dog's treat bag is empty again", ext:"line of dog shampoos", nv:"a new peanut-butter flavor",
+  aud:"dog owners who read every ingredient label", ben:"gives dogs a treat owners can feel good about", proof:"every treat has five ingredients or fewer",
+  rivals:["Value Bones","Gourmet Pup","Snack Barn"], rival:"Value Bones", costR:[4,7], priceR:[11,16]},
+ {name:"Lakeshore Bottle Co.", what:"insulated water bottles", P:"water bottles", p:"water bottle", cat:"water bottle",
+  trig:"discovers her old water bottle leaked all over her backpack", ext:"line of lunch boxes", nv:"a new matte-black color",
+  aud:"active people who carry a bottle everywhere", ben:"keeps drinks cold for 24 hours without leaking", proof:"every lid is pressure-tested before it ships",
+  rivals:["Basic Sip","Summit Elite","Corner Store Cups"], rival:"Basic Sip", costR:[9,14], priceR:[24,34]}];
 
-// ======= PERSONALIZED VERSION =======
+// ======= SIX SCENARIOS: each has a key-term bank and activity pools (2 per chapter) =======
+// Each activity: [chapter, situation text, correct key term, explanation]
+function scenarios(C){
+  return [
+  {title:"Scenario 1: The Research Meeting", chs:"Chapters 1–3",
+   story:`It's your first week at <b>${esc(C.name)}</b>, maker of ${esc(C.what)}. Your manager hands you a stack of planning notes from the research meeting. Label each note with the key term it describes.`,
+   pools:{
+    1:[[`Decide whether ${C.P} should sell for $${C.priceR[0]} or $${C.priceR[0]+4}.`,"Price","Setting what customers pay is a price decision."],
+       [`Get ${C.P} onto the shelves of three local gift shops.`,"Place","Where customers can buy the product is place (distribution)."],
+       [`Add ${C.nv} to the lineup.`,"Product","Changing what you sell is a product decision."],
+       [`Run an Instagram giveaway to build buzz before launch.`,"Promotion","Communicating to build interest is promotion."]],
+    2:[[`Survey 300 past customers using 1-to-5 rating questions.`,"Quantitative research","Rating scales produce numbers you can measure and compare."],
+       [`Invite 8 customers to a one-hour conversation about why they buy.`,"Qualitative research","Open conversation explores opinions and reasons in depth."],
+       [`Read an industry report on national ${C.cat} sales trends.`,"Secondary research","Someone else already collected this data."],
+       [`Collect brand-new information yourself to answer your own question.`,"Primary research","New data you gather yourself for your specific question is primary research."]],
+    3:[[`Target women ages 25 to 44 with household incomes over $60,000.`,"Demographic segmentation","Age, gender, and income are demographic traits."],
+       [`Target people who live within 30 miles of Fargo-Moorhead.`,"Geographic segmentation","Location is geographic segmentation."],
+       [`Target people who value a calm, eco-friendly lifestyle.`,"Psychographic segmentation","Values and lifestyle are psychographic traits."],
+       [`Target customers who have bought from you three or more times.`,"Behavioral segmentation","Purchase history and loyalty are behavioral."],
+       [`Create “Busy Brianna,” a fictional customer profile with a photo, goals, and frustrations.`,"Buyer persona","A detailed, fictional ideal-customer profile is a buyer persona."]]},
+   extra:["Target market","Exchange"]},
+
+  {title:"Scenario 2: Finding Your Spot", chs:"Chapters 4–6",
+   story:`Research is done. Now <b>${esc(C.name)}</b> needs to decide where it fits in the market, understand how customers buy, and plan the product's future. Match each situation to the right key term.`,
+   pools:{
+    4:[[`You plot competing ${C.cat} brands on a chart of price versus quality to look for open space.`,"Perceptual map","A chart of how customers see competing brands is a perceptual map."],
+       [`You write: “For ${C.aud}, ${C.name} is the ${C.cat} brand that ${C.ben}.”`,"Positioning statement","It names the audience, the product, and the main benefit."],
+       [`You want customers to think of ${C.name} as the high-quality brand that's still affordable.`,"Positioning","The place a brand holds in customers' minds compared with rivals is its positioning."],
+       [`The one thing that makes your ${C.p} better than rivals: ${C.proof}.`,"Point of difference","What sets you apart from competitors is your point of difference."]],
+    5:[[`Jess ${C.trig}.`,"Need recognition","The buying process starts when the customer realizes a need."],
+       [`Jess reads online reviews and asks friends which ${C.cat} brands they like.`,"Information search","Gathering information follows need recognition."],
+       [`Jess compares ${C.name} with two other brands on price and features.`,"Evaluation of alternatives","Weighing the options against each other comes next."],
+       [`After buying, Jess wonders if she paid too much and rereads the reviews.`,"Post-purchase dissonance","Doubt after a purchase is post-purchase (cognitive) dissonance."]],
+    6:[[`${C.name}'s ${C.p} just launched. Few people know about it, and sales are slow.`,"Introduction stage","Low awareness right after launch is the introduction stage."],
+       [`Sales are climbing fast, and new competitors are copying the product.`,"Growth stage","Rapidly rising sales that attract competitors mean growth."],
+       [`Sales have leveled off, and brands now compete mostly on price.`,"Maturity stage","Flat sales and price competition mean maturity."],
+       [`You add free gift wrap, a one-year guarantee, and a how-to video with every ${C.p}.`,"Augmented product","Extra services around the product make up the augmented product."]]},
+   extra:["Purchase","Decline stage","Product line"]},
+
+  {title:"Scenario 3: Opening Day at the Shop", chs:"Chapters 7–9",
+   story:`<b>${esc(C.name)}</b> just opened its first small shop, and the customer comment cards are rolling in. Use the key terms to label each comment and each decision about the shop and the brand.`,
+   pools:{
+    7:[[`“My online order arrived three days later than promised.”`,"Task error","A mistake in doing the job itself is a task error."],
+       [`“The employee rolled her eyes when I asked a question.”`,"Treatment error","How a customer is treated (rudeness) is a treatment error."],
+       [`“The display table was sticky and the sign was torn.”`,"Tangibles error","Problems with the physical surroundings are tangibles errors."],
+       [`“Saturday's staff were amazing, but Sunday's staff didn't know anything.”`,"Variability","Service quality that changes from person to person is variability."]],
+    8:[[`Designing ${C.name}'s logo, colors, and slogan.`,"Brand identity","The visible signals customers recognize make up brand identity."],
+       [`Customers happily pay $5 more for ${C.name} than for an identical unbranded ${C.p}.`,"Brand equity","The extra value a trusted name adds is brand equity."],
+       [`Using the ${C.name} name to launch a new ${C.ext}.`,"Brand extension","Using an existing brand in a new category is a brand extension."],
+       [`A big retailer asks you to make ${C.P} it will sell under its own store-brand name.`,"Private label","Products sold under a retailer's own name are private label."]],
+    9:[[`Customers can order online and pick up at the shop the same day.`,"Omnichannel retailing","Connecting online and in-store shopping is omnichannel retailing."],
+       [`You play soft music and use warm lighting so shoppers stay longer.`,"Store atmospherics","Using the senses to shape the shopping experience is atmospherics."],
+       [`You open a temporary booth at the mall for the holiday season only.`,"Pop-up shop","A short-term, temporary store is a pop-up shop."],
+       [`You decide how many different ${C.cat} styles and sizes to stock.`,"Merchandise assortment","The range of products a store carries is its assortment."]]},
+   extra:["Perishability","Customer error"]},
+
+  {title:"Scenario 4: The Pricing and Promotion Meeting", chs:"Chapters 10–12",
+   story:`It's planning day at <b>${esc(C.name)}</b>. The team is setting prices, writing a new ad, and planning online marketing. Match each idea from the meeting to the right key term.`,
+   pools:{
+    10:[[`Launch at a low price to win lots of customers fast, then raise it later.`,"Penetration pricing","Starting low to grab market share is penetration pricing."],
+        [`Launch at a high price for eager early fans, then lower it over time.`,"Price skimming","Starting high and lowering later is price skimming."],
+        [`Give the deluxe gift set a high price on purpose so it feels luxurious.`,"Prestige pricing","A high price that signals quality is prestige pricing."],
+        [`The difference between price and cost, shown as a percent of the cost.`,"Markup","Markup on cost = (price − cost) ÷ cost."],
+        [`The difference between price and cost, shown as a percent of the selling price.`,"Margin","Margin = (price − cost) ÷ price."]],
+    11:[[`Ad headline: “STOP SCROLLING. Your ${C.cat} routine is about to change.”`,"Attention","A bold opening line grabs attention, the A in AIDA."],
+        [`Ad body: “Imagine never settling for a cheap ${C.cat} again.”`,"Desire","Helping people picture the benefit builds desire."],
+        [`Ad button: “Order today and get free gift wrap.”`,"Action","Telling people what to do next is the call to action."],
+        [`A “buy one, get one 50% off” deal, this weekend only.`,"Sales promotion","A short-term incentive to buy now is a sales promotion."],
+        [`The local news runs a free story about your company's launch.`,"Public relations","Earned media coverage is public relations."]],
+    12:[[`Writing helpful blog posts so ${C.name} ranks higher in free Google results.`,"Search engine optimization (SEO)","Earning unpaid search rankings is SEO."],
+        [`Paying Google only when someone clicks your ad.`,"Pay-per-click (PPC)","Paying for each click is pay-per-click advertising."],
+        [`Showing ads to people who visited your website but didn't buy.`,"Remarketing","Following up with past visitors is remarketing (retargeting)."],
+        [`Of the 10,000 people who saw your ad, 2% clicked on it.`,"Click-through rate","The percent of viewers who click is the click-through rate."]]},
+   extra:["Interest"]},
+
+  {title:"Scenario 5: Growing Pains", chs:"Chapters 13–15",
+   story:`<b>${esc(C.name)}</b> is getting noticed! Social media is busy, stores want to carry your ${esc(C.P)}, and the market is changing. Match each situation to the right key term.`,
+   pools:{
+    13:[[`You use a tool that tracks every post mentioning ${C.name} so you can respond quickly.`,"Social listening","Monitoring and acting on online conversations is social listening."],
+        [`A customer's unboxing video of your ${C.p} gets 2 million views. You didn't make or pay for it.`,"User-generated content","Content created by customers, not the brand, is UGC."],
+        [`During a big live TV event, you post a clever joke about what's happening within minutes.`,"Real-time marketing","Reacting to a live moment right away is real-time marketing."],
+        [`You pay a creator with 50,000 followers to feature your ${C.p} in her videos.`,"Influencer marketing","Paying a creator to promote you is influencer marketing."]],
+    14:[[`Selling ${C.P} on your own website, straight to customers.`,"Direct channel","No middlemen between you and the customer means a direct channel."],
+        [`A gift shop buys your ${C.P} and resells them to its shoppers.`,"Indirect channel","A retailer in the middle makes it an indirect channel."],
+        [`Getting ${C.P} into as many stores as possible, even gas stations.`,"Intensive distribution","Being everywhere possible is intensive distribution."],
+        [`Letting only one upscale boutique per city carry ${C.P}.`,"Exclusive distribution","Very few outlets, to protect a premium image, is exclusive distribution."]],
+    15:[[`Customers rave about the quality of ${C.name}'s ${C.P}.`,"Strength","A positive inside your company is a strength."],
+        [`Only one employee knows how to update the website.`,"Weakness","An internal limitation is a weakness."],
+        [`Online gift shopping keeps growing every year.`,"Opportunity","A positive trend outside your company is an opportunity."],
+        [`A big-box store just launched a cheaper copy of your ${C.p}.`,"Threat","An outside force that could hurt you is a threat."]]},
+   extra:["Wholesaler","Selective distribution","Economic factor"]},
+
+  {title:"Scenario 6: Year-End Review and Expansion", chs:"Chapters 16–18",
+   story:`<b>${esc(C.name)}</b> had a great first year. Now it's time to measure the results, expand into Canada, and help the new sales team land bigger customers. Match each situation to the right key term.`,
+   pools:{
+    16:[[`“We posted 25 times on social media this month.”`,"Efficiency (busy) metric","It counts effort, not results."],
+        [`“Our social posts brought in 40 new orders this month.”`,"Effectiveness (better) metric","It measures real business impact."],
+        [`Your new app had 100,000 downloads, but almost nobody uses it.`,"Vanity metric","A number that looks good but doesn't reflect real results is a vanity metric."],
+        [`You spent $3,000 on marketing and it brought in $9,000 in revenue: a 200% return.`,"Marketing ROI","Return on investment compares what marketing earned to what it cost."]],
+    17:[[`Ship ${C.P} from Minnesota to customers in Canada.`,"Exporting","Selling home-made products abroad is exporting, the lowest-risk entry."],
+        [`Let a Canadian company make and sell ${C.P} under the ${C.name} name for a royalty.`,"Licensing","Letting another firm use your name or recipe for a fee is licensing."],
+        [`Partner with a Canadian company to co-own a new chain of stores.`,"Joint venture","Shared ownership with a foreign partner is a joint venture."],
+        [`Print your labels in French and adjust products for shoppers in Quebec.`,"Adaptation","Changing the marketing mix to fit a local market is adaptation."]],
+    18:[[`You give prospects points each time they open an email or visit the pricing page.`,"Lead scoring","Assigning points for actions is lead scoring."],
+        [`A boutique owner has the interest, need, budget, and authority to buy from you.`,"Qualified lead","Interest, need, budget, and authority make a lead qualified."],
+        [`Your sales team logs every call, meeting, and message with each store buyer in one system.`,"Customer relationship management (CRM)","Software that manages every customer interaction is a CRM."],
+        [`You show a store buyer a live demo and a price quote, then answer her questions.`,"Proposal presentation","Sharing the solution and answering questions is the proposal presentation."]]},
+   extra:["Direct investment","Closing"]}];
+}
+
 function version(name){
-  const n = norm(name), r = rng(hash("v|"+n)), parts = {};
-  for(let p=1;p<=NPARTS;p++){
-    let qs = [];
-    for(let c=(p-1)*3; c<p*3; c++){
-      const ch = CH[c];
-      shuffle(ch.q, r).slice(0,PERCH).forEach(q=>qs.push({ch:ch.n, ct:ch.t, q:q[0], ans:q[1], opts:shuffle([q[1],...q[2]], r), why:q[3]}));
-    }
-    parts[p] = shuffle(qs, r);
-  }
-  return parts;
+  const n=norm(name), r=rng(hash("lab|"+n)), C=COS[hash("co|"+n)%COS.length];
+  const parts={};
+  scenarios(C).forEach((sc,idx)=>{
+    const p=idx+1, bankSet=new Set(sc.extra);
+    Object.values(sc.pools).forEach(pool=>pool.forEach(it=>bankSet.add(it[1])));
+    const bank=[...bankSet].sort((a,b)=>a.localeCompare(b));
+    let items=[];
+    Object.keys(sc.pools).forEach(ch=>{ take(sc.pools[ch],2,r).forEach(it=>items.push({type:"sel", ch:+ch, q:it[0], opts:bank, ans:it[1], why:it[2]})); });
+    parts[p]={title:sc.title, chs:sc.chs, intro:sc.story, bank, items:shuffle(items,r)};
+  });
+  return {C, parts};
 }
 
 // ======= BUILD =======
 let state = {};
+const LEG = {
+ Product:1
+};
 function radios(group, opts){
   return `<div class="opts col">${opts.map((o,j)=>`<label class="opt"><input type="radio" name="${group}" value="${esc(o)}" id="${group}_${j}"><span>${esc(o)}</span></label>`).join("")}</div>`;
 }
+function mapHTML(it){
+  const pos = ["tl","tr","bl","br"];
+  return `<div class="pmap" role="img" aria-label="Positioning map. ${it.quads.map((q,i)=> q + ": " + (it.rivals[i]?it.rivals[i]:"no competitor")).join(". ")}.">
+    <div class="ax ay">Higher quality ↑</div><div class="ax ax2">Higher price →</div>
+    ${pos.map((c,i)=>`<div class="quad ${c}">${it.rivals[i]?`<span class="dot">${esc(it.rivals[i])}</span>`:`<span class="open">Open space</span>`}<span class="ql">${esc(it.quads[i])}</span></div>`).join("")}
+  </div>`;
+}
+function itemHTML(p,i,it){
+  const chip = `<span class="hint">(Ch. ${it.ch})</span>`;
+  if(it.type==="sel") return `<div class="srow" data-p="${p}" data-i="${i}"><div class="q note" id="q${p}_${i}">${esc(it.q)} ${chip}</div><select data-p="${p}" data-i="${i}" aria-labelledby="q${p}_${i}"><option value="">Choose a key term...</option>${it.opts.map(o=>`<option>${esc(o)}</option>`).join("")}</select></div>`;
+  if(it.type==="num"){
+    const tbl = it.leads ? `<table class="res" style="max-width:520px;margin:6px 0 8px"><caption class="sr">This lead's actions</caption><tr><th scope="col">What the lead did</th><th scope="col">Points each</th><th scope="col">Times</th></tr>${it.leads.map(a=>`<tr><td>${esc(a[0])}</td><td>${a[1]}</td><td>${a[2]}</td></tr>`).join("")}</table>` : "";
+    return `<div class="srow math" data-p="${p}" data-i="${i}"><div class="q" id="q${p}_${i}">${it.q} ${chip}${tbl}</div><div class="ans"><input type="number" step="any" inputmode="decimal" data-p="${p}" data-i="${i}" aria-labelledby="q${p}_${i}" aria-describedby="h${p}_${i}"><b aria-hidden="true">${it.unit==="pts"?"":it.unit}</b><span class="hint" id="h${p}_${i}">${it.hint}</span></div></div>`;
+  }
+  const pre = it.type==="map" ? mapHTML(it) : "";
+  return `<fieldset class="qq" data-p="${p}" data-i="${i}"><legend>${it.q.replace(/<\/?b>/g,"")} ${chip}</legend>${pre}${radios("p"+p+"_"+i, it.opts)}</fieldset>`;
+}
+const LEGENDS = {
+ 4:`<div class="scenario"><b>Formulas</b><table class="res formula" style="margin-top:6px"><tr><th scope="col">To find</th><th scope="col">Formula</th></tr><tr><td>Markup on cost (%)</td><td>(Price − Cost) ÷ Cost × 100</td></tr><tr><td>Margin on price (%)</td><td>(Price − Cost) ÷ Price × 100</td></tr><tr><td>Click-through rate (%)</td><td>Clicks ÷ Times shown × 100</td></tr></table></div>`,
+ 6:`<div class="scenario"><b>Formulas and scoring</b><table class="res formula" style="margin-top:6px"><tr><th scope="col">To find</th><th scope="col">How</th></tr><tr><td>Marketing ROI (%)</td><td>(Revenue from marketing − Marketing cost) ÷ Marketing cost × 100</td></tr><tr><td>Lead score</td><td>Add the points for every action, counting repeats (2 times = double the points)</td></tr></table></div>`};
 function build(name, email){
   const V = version(name);
-  state = {name:name.trim().replace(/\s+/g," "), email:email, V, a:{}, done:{}};
+  state = {name:name.trim().replace(/\s+/g," "), email, V, a:{}, done:{}};
   let html = "";
   for(let p=1;p<=NPARTS;p++){
     state.a[p] = {};
-    const chs = CH.slice((p-1)*3, p*3).map(c=>`Ch. ${c.n}: ${c.t}`).join(" &middot; ");
+    const P = V.parts[p];
     html += `<div class="card part" id="card${p}">
-      <h2 id="h${p}">${PART_NAMES[p]}<span class="pts">${QPER} points</span></h2>
-      <p class="sub">${chs}</p>
-      <div>${V[p].map((it,i)=>`<fieldset class="qq" data-p="${p}" data-i="${i}"><legend>${i+1}. ${esc(it.q)} <span class="hint">(Ch. ${it.ch})</span></legend>${radios("p"+p+"_"+i, it.opts)}</fieldset>`).join("")}</div>
-      <div class="partfoot"><button class="btn" id="sub${p}" type="button">Submit Part ${p}</button><span class="partscore" id="score${p}" role="status"></span><span class="err" id="err${p}" role="alert" style="margin:0"></span></div>
+      <h2 id="h${p}">${P.title}<span class="pts">6 points</span></h2>
+      <p class="sub"><b>${P.chs}.</b> ${P.intro}</p><div class="bank" role="group" aria-label="Key terms for this scenario"><b>Key terms</b><ul>${P.bank.map(t=>`<li>${esc(t)}</li>`).join("")}</ul><span class="hint">Choose from these terms for each activity below. Some terms are not used.</span></div>
+      <div>${P.items.map((it,i)=>itemHTML(p,i,it)).join("")}</div>
+      <div class="partfoot"><button class="btn" id="sub${p}" type="button">Submit Scenario ${p}</button><span class="partscore" id="score${p}" role="status"></span><span class="err" id="err${p}" role="alert" style="margin:0"></span></div>
     </div>`;
   }
   $("parts").innerHTML = html;
+  document.querySelectorAll('#activityView select[data-p]').forEach(s=>s.addEventListener("change",()=>{ state.a[s.dataset.p][s.dataset.i]=s.value; save(); }));
   document.querySelectorAll('#activityView input[type=radio]').forEach(x=>x.addEventListener("change",()=>{ const [p,i]=x.name.slice(1).split("_"); state.a[p][i]=x.value; save(); }));
+  document.querySelectorAll('#activityView input[type=number]').forEach(x=>x.addEventListener("input",()=>{ state.a[x.dataset.p][x.dataset.i]=x.value.trim(); save(); }));
   for(let p=1;p<=NPARTS;p++){ $("sub"+p).onclick=()=>submitPart(p); }
 }
 
 // ======= GRADE =======
+const plainQ = q => q.replace(/<[^>]+>/g,"");
 function gradePart(p){
   const items=[], rows=[]; let s=0;
-  state.V[p].forEach((k,i)=>{
-    const a=state.a[p][i], ok=a===k.ans;
+  state.V.parts[p].items.forEach((k,i)=>{
+    const a=state.a[p][i];
+    const ok = k.type==="num" ? (a!==undefined && a!=="" && !isNaN(parseFloat(a)) && Math.abs(parseFloat(a)-k.ans)<=k.tol) : a===k.ans;
     if(ok) s+=1; rows.push(ok);
-    items.push(["Ch. "+k.ch, k.q, a, ok, k.ans]);
+    items.push(["Ch. "+k.ch, plainQ(k.q), k.type==="num" ? (a+(k.unit==="%"?"%":"")) : a, ok, String(k.show!==undefined?k.show:k.ans)]);
   });
-  return {score:s,max:QPER,items,rows};
+  return {score:s,max:6,items,rows};
 }
-function isComplete(p){ for(let i=0;i<QPER;i++){ const a=state.a[p][i]; if(a===undefined||a==="") return false; } return true; }
+function isComplete(p){
+  const its=state.V.parts[p].items;
+  for(let i=0;i<its.length;i++){ const a=state.a[p][i]; if(a===undefined||a==="") return false; if(its[i].type==="num"&&isNaN(parseFloat(a))) return false; }
+  return true;
+}
 function submitPart(p){
   if(state.done[p]) return;
-  if(!isComplete(p)){ $("err"+p).textContent="Answer every question in this part first."; return; }
+  if(!isComplete(p)){ $("err"+p).textContent="Choose a key term for every activity in this scenario first."; return; }
   $("err"+p).textContent="";
-  if(!confirm(`Submit Part ${p}? You can't change your answers after you submit.`)) return;
+  if(!confirm(`Submit Scenario ${p}? You can't change your answers after you submit.`)) return;
   state.done[p]=gradePart(p);
   applyPart(p); save(); updateVisibility(true);
 }
 function applyPart(p){
   const d=state.done[p], card=$("card"+p);
   card.classList.add("locked"); $("sub"+p).classList.add("hidden");
-  $("score"+p).textContent = `Part ${p} score: ${d.score} / ${d.max} points`;
-  card.querySelectorAll('fieldset[data-i]').forEach(el=>{
-    const i=+el.dataset.i, ok=d.rows[i], k=state.V[p][i];
+  $("score"+p).textContent = `Scenario ${p} score: ${d.score} / ${d.max} points`;
+  card.querySelectorAll('[data-i]').forEach(el=>{
+    if(el.tagName==="SELECT"||el.tagName==="INPUT") return;
+    const i=+el.dataset.i, ok=d.rows[i], k=state.V.parts[p].items[i];
     const fb=document.createElement("div"); fb.className="fb "+(ok?"fbok":"fbbad");
-    fb.innerHTML = ok ? `<span class="tag">&#10003; Correct.</span> ${esc(k.why)}` : `<span class="tag">&#10007; Incorrect.</span> Correct answer: <b>${esc(k.ans)}</b>. ${esc(k.why)}`;
+    fb.innerHTML = ok ? `<span class="tag">&#10003; Correct.</span> ${esc(k.why)}` : `<span class="tag">&#10007; Incorrect.</span> Correct answer: <b>${esc(String(k.show!==undefined?k.show:k.ans))}</b>. ${esc(k.why)}`;
     el.appendChild(fb);
   });
-  card.querySelectorAll("input").forEach(x=>{x.disabled=true;});
+  card.querySelectorAll("select,input").forEach(x=>{x.disabled=true;});
 }
 function restoreUI(){
   for(let p=1;p<=NPARTS;p++) for(const i in state.a[p]){
     const v=state.a[p][i];
+    const sel=document.querySelector(`select[data-p="${p}"][data-i="${i}"]`); if(sel){sel.value=v; continue;}
+    const num=document.querySelector(`input[type=number][data-p="${p}"][data-i="${i}"]`); if(num){num.value=v; continue;}
     document.querySelectorAll(`input[name="p${p}_${i}"]`).forEach(x=>{x.checked = x.value===v;});
   }
 }
@@ -341,7 +430,7 @@ function updateVisibility(scroll){
   const k=nextPart();
   for(let p=1;p<=NPARTS;p++) $("card"+p).classList.toggle("hidden", p>k);
   if(k<=NPARTS){ $("nextNote").classList.remove("hidden"); $("finalCard").classList.add("hidden");
-    $("nextText").textContent = k<NPARTS ? `Review your feedback, then submit Part ${k} to unlock Part ${k+1}.` : `Submit Part ${NPARTS} to unlock the final step.`;
+    $("nextText").textContent = k<NPARTS ? (k===1 ? `Submit Scenario 1 to unlock Scenario 2.` : `Review your feedback above, then submit Scenario ${k} to unlock Scenario ${k+1}.`) : `Submit Scenario ${NPARTS} to unlock the final step.`;
     if(scroll && k>1){ $("card"+k).scrollIntoView({behavior:"smooth",block:"start"}); $("h"+k).setAttribute("tabindex","-1"); $("h"+k).focus({preventScroll:true}); } }
   else { $("nextNote").classList.add("hidden"); $("finalCard").classList.remove("hidden"); if(scroll){ $("finalCard").scrollIntoView({behavior:"smooth",block:"center"}); } }
 }
@@ -355,19 +444,19 @@ function showResults(rec){
   const rows = rec.items.map(it=>`<tr><td>${esc(it[0])}</td><td>${esc(it[1])}</td><td>${esc(it[2]||"(no answer)")}</td><td class="${it[3]?"ok":"bad"}">${it[3]?"&#10003; Correct":"&#10007; Incorrect<br><span style=\"font-weight:400;color:#222A35\">Answer: "+esc(it[4])+"</span>"}</td></tr>`).join("");
   $("resultView").innerHTML = `
    <div class="report-name"><div class="lbl">SUBMITTED BY</div><div class="nm">${esc(rec.name)}</div><div class="em">${esc(rec.email)}</div>
-   <div class="meta">Marketing Principles Course Review &middot; Completed ${esc(rec.time)} &middot; Verification code ${esc(rec.code)}</div></div>
+   <div class="meta">The Marketing Launch Lab (Chapters 1–18 Review) &middot; ${esc(rec.co||"")} &middot; Completed ${esc(rec.time)} &middot; Verification code ${esc(rec.code)}</div></div>
    <div class="card"><div style="display:flex;flex-wrap:wrap;gap:20px;align-items:center">
      <div><div class="scorebig">${rec.total} / ${TOTAL}</div><div class="sub" style="margin:0">Total score</div></div>
-     <table class="res" style="flex:1 1 300px;margin:0"><caption class="sr">Score by part</caption><tr><th scope="col">Part</th><th scope="col">Points</th></tr>${rec.sec.map(s=>`<tr><td>${esc(s[0])}</td><td>${s[1]} / ${s[2]}</td></tr>`).join("")}</table>
+     <table class="res" style="flex:1 1 300px;margin:0"><caption class="sr">Score by scenario</caption><tr><th scope="col">Scenario</th><th scope="col">Points</th></tr>${rec.sec.map(s=>`<tr><td>${esc(s[0])}</td><td>${s[1]} / ${s[2]}</td></tr>`).join("")}</table>
    </div></div>
    <div class="card noprint or"><b>Next step:</b> click <b>Save as PDF</b>, choose “Save as PDF” as the printer, and upload the PDF to the Course Review D2L assignment folder.<div style="margin-top:12px"><button class="btn" id="pdfBtn" type="button">Save as PDF</button></div></div>
-   <div class="card"><h2 style="font-size:19px">Your answers</h2><table class="res"><caption class="sr">All answers</caption><tr><th scope="col">Chapter</th><th scope="col">Question</th><th scope="col">Your answer</th><th scope="col">Result</th></tr>${rows}</table></div>`;
+   <div class="card"><h2 style="font-size:19px">Your answers</h2><table class="res"><caption class="sr">All answers</caption><tr><th scope="col">Chapter</th><th scope="col">Task</th><th scope="col">Your answer</th><th scope="col">Result</th></tr>${rows}</table></div>`;
   $("resultView").classList.remove("hidden");
   $("pdfBtn").addEventListener("click",()=>window.print());
   const wm = ("   " + rec.name.toUpperCase() + "  " + rec.email.toUpperCase() + "   •").repeat(8);
   $("watermark").innerHTML = Array.from({length:14},(_,i)=>`<div style="top:${i*9-10}%">${esc(wm)}</div>`).join("");
   $("printFoot").textContent = `${rec.name}  |  ${rec.email}  |  Score ${rec.total}/${TOTAL}  |  Completed ${rec.time}  |  Verification code ${rec.code}`;
-  document.title = `Marketing Course Review - ${rec.name}`;
+  document.title = `Marketing Launch Lab - ${rec.name}`;
   window.scrollTo(0,0);
 }
 
@@ -388,7 +477,7 @@ function begin(name, email, prog, otherName){
   build(name, email);
   if(prog){ if(prog.a) state.a=prog.a; if(prog.done) state.done=prog.done; restoreUI(); Object.keys(state.done).forEach(p=>applyPart(+p)); }
   $("startView").classList.add("hidden"); $("instView").classList.add("hidden");
-  $("nameBar").textContent = name + (previewMode?"  (instructor preview, not saved)":"") + (otherName?"  (this device already has an activity in progress under this name)":"");
+  $("nameBar").textContent = name + "  |  " + state.V.C.name + (previewMode?"  (instructor preview, not saved)":"") + (otherName?"  (this device already has an activity in progress under this name)":"");
   $("nameBar").classList.remove("hidden");
   $("activityView").classList.remove("hidden"); updateVisibility(false); window.scrollTo(0,0);
   $("h1").setAttribute("tabindex","-1"); $("h1").focus({preventScroll:true});
@@ -396,10 +485,10 @@ function begin(name, email, prog, otherName){
 $("finishBtn").addEventListener("click",()=>{
   if(nextPart()<=NPARTS) return;
   const sec=[], items=[];
-  for(let p=1;p<=NPARTS;p++){ const d=state.done[p]; sec.push([PART_NAMES[p],d.score,d.max]); items.push(...d.items); }
+  for(let p=1;p<=NPARTS;p++){ const d=state.done[p]; sec.push([state.V.parts[p].title,d.score,d.max]); items.push(...d.items); }
   const total=sec.reduce((a,b)=>a+b[1],0);
   const time=new Date().toLocaleString("en-US",{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"});
-  const rec={name:state.name,email:state.email,total,sec,items,time,code:vcode(state.name,total,time),preview:previewMode};
+  const rec={name:state.name,email:state.email,co:state.V.C.name,total,sec,items,time,code:vcode(state.name,total,time),preview:previewMode};
   if(!previewMode){ store(false,rec); pstore(false,null); }
   showResults(rec);
 });
@@ -408,11 +497,11 @@ $("finishBtn").addEventListener("click",()=>{
 $("iLookup").addEventListener("click",()=>{
   const n=$("iName").value.trim(); if(!n){$("iOut").textContent="Enter a name."; return;}
   const V=version(n);
-  let html = `<p><b>${esc(n)}</b>'s questions and answers:</p>`;
+  let html = `<p><b>${esc(n)}</b> is assigned to: <b>${esc(V.C.name)}</b></p>`;
   for(let p=1;p<=NPARTS;p++){
-    html += `<h3 style="color:var(--navy);margin:14px 0 4px;font-size:17px">${PART_NAMES[p]}</h3><table class="res"><tr><th scope="col">#</th><th scope="col">Ch.</th><th scope="col">Question</th><th scope="col">Answer</th></tr>${V[p].map((r,i)=>`<tr><td>${i+1}</td><td>${r.ch}</td><td>${esc(r.q)}</td><td><b>${esc(r.ans)}</b></td></tr>`).join("")}</table>`;
+    html += `<h3 style="color:var(--navy);margin:14px 0 4px;font-size:17px">${V.parts[p].title}</h3><table class="res"><tr><th scope="col">#</th><th scope="col">Ch.</th><th scope="col">Task</th><th scope="col">Answer</th></tr>${V.parts[p].items.map((r,i)=>`<tr><td>${i+1}</td><td>${r.ch}</td><td>${esc(plainQ(r.q))}</td><td><b>${esc(String(r.show!==undefined?r.show:r.ans))}</b></td></tr>`).join("")}</table>`;
   }
-  $("iOut").innerHTML = html + `<p class="hint">Versions depend only on the name, ignoring capitalization and extra spaces. If a PDF's questions don't match its name, it was likely copied from another student.</p>`;
+  $("iOut").innerHTML = html + `<p class="hint">Versions depend only on the name, ignoring capitalization and extra spaces. If a PDF's company, tasks, or numbers don't match its name, it was likely copied from another student.</p>`;
 });
 $("iVerify").addEventListener("click",()=>{
   const n=$("iName").value.trim(), sc=$("vScore").value.trim(), t=$("vTime").value.trim(), c=$("vCode").value.trim().toUpperCase();
@@ -422,10 +511,10 @@ $("iVerify").addEventListener("click",()=>{
 });
 $("iPreview").addEventListener("click",()=>{ previewMode=true; begin(($("iName").value.trim())||"Instructor Preview", "instructor@preview"); });
 
-// ======= DISCOURAGE COPYING QUESTIONS INTO AI TOOLS =======
+// ======= DISCOURAGE COPYING TASKS INTO AI TOOLS =======
 const inAct = e => e.target && e.target.closest && e.target.closest("#activityView");
 ["copy","cut","contextmenu","dragstart"].forEach(ev=>document.addEventListener(ev, e=>{ if(inAct(e)) e.preventDefault(); }));
-document.addEventListener("keydown", e=>{ if((e.ctrlKey||e.metaKey) && ["c","x","a","u","s","p"].includes(e.key.toLowerCase()) && !document.getElementById("resultView").offsetParent){ if(document.getElementById("activityView").offsetParent) e.preventDefault(); } });
+document.addEventListener("keydown", e=>{ if((e.ctrlKey||e.metaKey) && ["c","x","a","u","s","p"].includes(e.key.toLowerCase()) && $("activityView").offsetParent) e.preventDefault(); });
 })();
 </script>
 </body>
